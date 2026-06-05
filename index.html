@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When AI Builds Itself — what Anthropic's own data shows</title>
+<style>
+  :root{
+    --ink:#0f1419; --ink-soft:#3a4452; --line:#e3e6ea; --paper:#fbfaf8;
+    --blue:#1a4fd6; --blue-soft:#eef2fe; --amber:#d97a1a; --amber-soft:#fdf3e7;
+    --ok:#15803d; --warn:#b45309;
+    --maxw:880px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  header.hero{padding:64px 0 40px;text-align:center}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:18px}
+  h1{font-size:clamp(32px,5.5vw,52px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin-bottom:20px}
+  h1 .grad{background:linear-gradient(95deg,var(--blue),var(--amber));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .dek{font-size:clamp(17px,2.4vw,21px);color:var(--ink-soft);max-width:620px;margin:0 auto}
+  .hero-img{width:100%;max-width:760px;margin:36px auto 0;border-radius:16px;display:block;box-shadow:0 12px 40px rgba(15,20,25,.12);border:1px solid var(--line)}
+  .lede{font-size:19px;color:var(--ink);border-left:3px solid var(--amber);padding:4px 0 4px 22px;margin:40px 0}
+  h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:56px 0 22px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .stat .n{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--blue)}
+  .stat .n.amber{color:var(--amber)}
+  .stat .l{font-size:14px;color:var(--ink-soft);margin-top:10px}
+  .stat .l b{color:var(--ink)}
+  /* timeline */
+  .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+  .tl .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;text-align:center}
+  .tl .when{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .tl .big{font-size:30px;font-weight:800;color:var(--ink);margin:8px 0 4px}
+  .tl .who{font-size:13px;color:var(--blue);font-weight:600}
+  .arrowline{text-align:center;color:var(--amber);font-size:14px;font-weight:600;margin:14px 0 0}
+  /* scenarios */
+  .sc{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+  .sc .num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .sc.now{border-color:var(--amber);background:var(--amber-soft)}
+  .sc.now .num{background:var(--amber);color:#fff}
+  .sc h3{font-size:17px;margin-bottom:5px}
+  .sc p{font-size:15px;color:var(--ink-soft)}
+  .sc .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-top:8px}
+  .pull{background:linear-gradient(180deg,#fff,var(--blue-soft));border:1px solid var(--line);border-radius:18px;padding:34px;margin:24px 0;text-align:center}
+  .pull q{font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.35;display:block;letter-spacing:-.01em}
+  .pull cite{display:block;margin-top:16px;font-size:14px;color:var(--ink-soft);font-style:normal}
+  .note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:10px;padding:18px 20px;font-size:14px;color:var(--ink-soft);margin-top:20px}
+  .note b{color:var(--ink)}
+  footer{margin:64px 0 48px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+  footer a{color:var(--blue);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .src{font-size:13px}
+  @media(max-width:560px){.tl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">The Anthropic Institute · 2026</div>
+    <h1>When AI starts to <span class="grad">build itself</span></h1>
+    <p class="dek">Anthropic opened its own books. The numbers say the valuable human skill is quietly shifting from <em>doing the work</em> to <em>choosing what's worth doing.</em></p>
+    <img class="hero-img" src="./hero.png" alt="A person directing a pyramid of AI agents that do the building">
+  </header>
+
+  <p class="lede">As of May 2026, more than <b>80% of the code Anthropic merges into its codebase is written by Claude.</b> Before Claude Code launched in early 2025, that number was in the low single digits.</p>
+
+  <h2>What the report measured</h2>
+  <div class="grid">
+    <div class="stat"><div class="n">&gt;80%</div><div class="l">of merged code <b>authored by Claude</b> (May 2026). Leadership estimates 90%+ including scripts.</div></div>
+    <div class="stat"><div class="n amber">8×</div><div class="l">code merged <b>per engineer per day</b> in Q2 2026 vs 2024.</div></div>
+    <div class="stat"><div class="n">51% → 64%</div><div class="l">of the time, the model picked a <b>better next research step</b> than the human (Nov 2025 → Apr 2026, across 129 decision points).</div></div>
+    <div class="stat"><div class="n amber">~3× → ~52×</div><div class="l">code-optimization speedup, one year apart. A skilled human reaches ~4× in 4–8 hours.</div></div>
+  </div>
+
+  <h2>How long a task AI can run on its own</h2>
+  <div class="tl">
+    <div class="step"><div class="when">Mar 2024 · Opus 3</div><div class="big">~4 min</div><div class="who">a quick task</div></div>
+    <div class="step"><div class="when">2025 · Sonnet 3.7</div><div class="big">~1.5 hr</div><div class="who">a half-afternoon</div></div>
+    <div class="step"><div class="when">2026 · Opus 4.6</div><div class="big">12 hr</div><div class="who">a full work day</div></div>
+  </div>
+  <p class="arrowline">▸ doubling roughly every 4 months. If it holds: <b>day-long</b> tasks this year, <b>week-long</b> by 2027.</p>
+
+  <h2>Three ways this could go</h2>
+  <div class="sc">
+    <div class="num">1</div>
+    <div><h3>The trend stalls</h3><p>The exponential curves turn out to be S-curves and flatten. AI stays a powerful tool. Anthropic thinks this is the least likely — no curve they measure has bent yet.</p></div>
+  </div>
+  <div class="sc now">
+    <div class="num">2</div>
+    <div><h3>Gains keep compounding — humans steer</h3><p>AI does more and more of the work, but humans still set the direction and judge the results. A 100-person company could do the work of 10,000.</p><span class="tag">Roughly where we are today</span></div>
+  </div>
+  <div class="sc">
+    <div class="num">3</div>
+    <div><h3>AI builds its own successor</h3><p>Full recursive self-improvement. Progress is then limited by compute, not by people. This is the one that needs alignment to be right.</p></div>
+  </div>
+
+  <h2>The part worth keeping</h2>
+  <div class="pull">
+    <q>“The <em>doing</em> now costs almost nothing in human time. The human advantage is research taste and judgment — choosing which problems matter, which results to trust, and when an approach is a dead end.”</q>
+    <cite>— When AI builds itself, The Anthropic Institute</cite>
+  </div>
+  <p style="font-size:17px;color:var(--ink-soft)">If the building is becoming free, the skill to grow is knowing <b>which problem to point it at.</b> That's a muscle, and it's trainable.</p>
+
+  <div class="note">
+    <b>A note on sources.</b> Every figure here is taken directly from Anthropic's published report, not from secondary coverage. I cross-checked a video summary that first pointed me to it and dropped three claims that weren't actually in the report (a "16-hour" task figure, a specific "26%→76%" jump, and a "97% vs 23%" experiment). When the topic is this big, the numbers should be exact.
+  </div>
+
+  <footer>
+    <p class="src"><b>Source:</b> <a href="https://www.anthropic.com/institute/recursive-self-improvement">When AI builds itself</a> — The Anthropic Institute (2026). Companion data: <a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">How AI is transforming work at Anthropic</a>.</p>
+    <p style="margin-top:10px">Read &amp; verified June 2026 · summarized for clarity, numbers unchanged.</p>
+  </footer>
+
+</div>
+</body>
+</html>
